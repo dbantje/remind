@@ -174,6 +174,10 @@ runLCAWorkflowCmd <- paste(
   "--exclude_midpoints", paste0("'", cfg$gms$cm_52_exclude_midpoints, "'")
 )
 
+if (cfg$gms$c_52_skip_interventions == 1) {
+  runLCAWorkflowCmd <- paste(runLCAWorkflowCmd, "--no_interventions")
+}
+
 logMsg <- paste0(
   date(), " =================== RUN LCA workflow ===========================\n"
 )
@@ -186,7 +190,7 @@ system(paste(condaCmd, runLCAWorkflowCmd, "&>>", errFile))
 if (cfg$gms$c_52_keep_iteration_costs == 1) {
   iter <- 0
   if (args[2] != "preloop") {
-    df <- readGDX("fulldata_presolve.gdx", symbols=c("pm_taxCO2eq_iter"))$pm_taxCO2eq_iter$records
+    df <- gamstransfer::readGDX("fulldata_presolve.gdx", symbols=c("pm_taxCO2eq_iter"))$pm_taxCO2eq_iter$records
     iter <- max(as.numeric(levels(df$iteration)))
   }
   if (grepl("FE", cfg$gms$cm_52_internalize_levels, fixed=TRUE)) {

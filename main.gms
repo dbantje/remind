@@ -1335,6 +1335,12 @@ parameter
 *' * (0)  Cost files from each iteration are NOT saved
 *' * (1)  Cost files from each iteration are saved
 parameter
+  c_52_skip_interventions      "skip supply chain interventions in LCA workflow"
+;
+  c_52_skip_interventions = 0;  !! def = 0 !! regexp = 0|1
+*' * (0)  Interventions are NOT skipped
+*' * (1)  Interventions are skipped
+parameter
   cm_freqIter_LCA           "Frequency of LCA updates"
 ;
   cm_freqIter_LCA = 3;    !! def = 3   !! regexp = ^[1-9]\d*$
