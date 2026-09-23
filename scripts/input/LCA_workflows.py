@@ -8,7 +8,7 @@ import xarray as xr
 
 from internalizer import Internalizer
 from internalizer.internalizer import CONFIG_NO_REMOVAL
-from internalizer.utils import get_automatic_exclude_list
+from internalizer.utils import get_automatic_exclude_list, get_methods_single_impact_category
 from internalizer.mif_processing import process_mif
 
 EI_VERSION = "3.10.1"
@@ -52,7 +52,10 @@ def get_impact_categories(args):
         all_ics = IMPACT_CATEGORIES_MC
     ics = []
     if args.single_midpoint != "none":
-        ics = [args.single_midpoint]
+        if args.monetization_factors is not None:
+            ics = get_methods_single_impact_category(all_ics, args.single_midpoint)
+        else:
+            ics = [args.single_midpoint]
     else:
         exclude_list = []
         if args.exclude_midpoints != "none":
