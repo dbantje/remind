@@ -175,7 +175,7 @@ runLCAWorkflowCmd <- paste(
 )
 
 if (cfg$gms$c_52_skip_interventions == 1) {
-  runLCAWorkflowCmd <- paste(runLCAWorkflowCmd, "--no_interventions")
+  runLCAWorkflowCmd <- paste(runLCAWorkflowCmd, "--no-interventions")
 }
 
 logMsg <- paste0(
